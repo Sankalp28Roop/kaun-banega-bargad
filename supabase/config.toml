@@ -1,0 +1,13 @@
+project_id = "yfzzmjffdlhlxchwicvi"
+
+[functions.analyze-pitch]
+verify_jwt = false
+
+[functions.transcribe-audio]
+verify_jwt = false
+
+[functions.verify-admin]
+verify_jwt = false
+
+[functions.reconstruct-video]
+verify_jwt = false

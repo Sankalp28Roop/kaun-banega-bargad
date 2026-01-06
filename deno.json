@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "lib": ["dom", "dom.iterable", "deno.ns", "deno.unstable"],
+    "types": []
+  },
+  "lint": {
+    "exclude": ["supabase/functions"]
+  },
+  "fmt": {
+    "exclude": ["supabase/functions"]
+  }
+}

@@ -1,0 +1,324 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+Devanagari:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* KBB Refined Palette - Deep Banyan, Earthy Brown, Morning Sun Gold */
+    --background: 35 40% 97%;
+    --foreground: 145 40% 18%;
+
+    --card: 35 35% 99%;
+    --card-foreground: 145 40% 18%;
+
+    --popover: 35 35% 99%;
+    --popover-foreground: 145 40% 18%;
+
+    /* Primary: Deep Banyan Green #2D5F3F */
+    --primary: 145 38% 28%;
+    --primary-foreground: 35 35% 98%;
+
+    /* Secondary: Earthy Soil Brown #8B4513 */
+    --secondary: 25 75% 31%;
+    --secondary-foreground: 35 35% 98%;
+
+    /* Muted: Soft sage */
+    --muted: 140 15% 90%;
+    --muted-foreground: 145 20% 40%;
+
+    /* Accent: Morning Sun Gold #FFD700 */
+    --accent: 51 100% 50%;
+    --accent-foreground: 145 40% 18%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 140 15% 85%;
+    --input: 140 15% 85%;
+    --ring: 145 38% 28%;
+
+    --radius: 0.75rem;
+
+    /* Custom KBB colors */
+    --bargad-deep: 145 38% 28%;
+    --bargad-leaf: 145 35% 35%;
+    --bargad-light: 145 30% 45%;
+    --earth-brown: 25 75% 31%;
+    --earth-light: 25 60% 45%;
+    --saffron: 30 95% 50%;
+    --saffron-light: 35 90% 65%;
+    --cream: 35 40% 95%;
+    --gold: 51 100% 50%;
+    --gold-dark: 45 90% 45%;
+
+    /* Jagriti Brand Colors */
+    --jagriti-blue: 240 42% 26%;
+    --jagriti-blue-light: 240 38% 35%;
+    --jagriti-orange: 27 77% 66%;
+    --jagriti-orange-dark: 27 70% 55%;
+
+    /* Gradients */
+    --gradient-bargad: linear-gradient(135deg, hsl(145 38% 28%), hsl(145 35% 35%));
+    --gradient-earth: linear-gradient(135deg, hsl(25 75% 31%), hsl(25 60% 45%));
+    --gradient-gold: linear-gradient(135deg, hsl(51 100% 50%), hsl(45 90% 45%));
+    --gradient-hero: linear-gradient(180deg, hsl(35 40% 97%) 0%, hsl(140 20% 94%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(35 35% 99%) 0%, hsl(140 15% 96%) 100%);
+    --gradient-jagriti: linear-gradient(135deg, hsl(240 42% 26%), hsl(27 77% 66%));
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -4px hsl(145 38% 28% / 0.1);
+    --shadow-elevated: 0 8px 30px -8px hsl(145 38% 28% / 0.15);
+    --shadow-glow: 0 0 40px hsl(51 100% 50% / 0.25);
+    --shadow-glow-gold: 0 0 60px hsl(51 100% 50% / 0.4);
+    --shadow-jagriti: 0 4px 20px -4px hsl(240 42% 26% / 0.2);
+
+    --sidebar-background: 35 40% 97%;
+    --sidebar-foreground: 145 40% 18%;
+    --sidebar-primary: 145 38% 28%;
+    --sidebar-primary-foreground: 35 35% 98%;
+    --sidebar-accent: 140 15% 90%;
+    --sidebar-accent-foreground: 145 40% 18%;
+    --sidebar-border: 140 15% 85%;
+    --sidebar-ring: 145 38% 28%;
+  }
+
+  .dark {
+    --background: 145 20% 8%;
+    --foreground: 35 30% 95%;
+
+    --card: 145 18% 12%;
+    --card-foreground: 35 30% 95%;
+
+    --popover: 145 18% 12%;
+    --popover-foreground: 35 30% 95%;
+
+    --primary: 145 35% 45%;
+    --primary-foreground: 145 40% 10%;
+
+    --secondary: 25 65% 45%;
+    --secondary-foreground: 35 30% 95%;
+
+    --muted: 145 15% 18%;
+    --muted-foreground: 140 15% 65%;
+
+    --accent: 51 90% 55%;
+    --accent-foreground: 145 40% 10%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 145 15% 20%;
+    --input: 145 15% 20%;
+    --ring: 145 35% 45%;
+
+    --bargad-deep: 145 35% 40%;
+    --bargad-leaf: 145 30% 50%;
+    --bargad-light: 145 25% 60%;
+    --earth-brown: 25 65% 45%;
+    --earth-light: 25 55% 55%;
+    --gold: 51 90% 55%;
+    --gold-dark: 45 80% 50%;
+
+    /* Jagriti Brand Colors - Dark Mode */
+    --jagriti-blue: 240 38% 45%;
+    --jagriti-blue-light: 240 35% 55%;
+    --jagriti-orange: 27 80% 70%;
+    --jagriti-orange-dark: 27 72% 60%;
+
+    --gradient-bargad: linear-gradient(135deg, hsl(145 35% 40%), hsl(145 30% 50%));
+    --gradient-hero: linear-gradient(180deg, hsl(145 20% 8%) 0%, hsl(145 18% 12%) 100%);
+    --gradient-jagriti: linear-gradient(135deg, hsl(240 38% 45%), hsl(27 80% 70%));
+
+    --sidebar-background: 145 20% 8%;
+    --sidebar-foreground: 35 30% 95%;
+    --sidebar-primary: 145 35% 45%;
+    --sidebar-primary-foreground: 145 40% 10%;
+    --sidebar-accent: 145 15% 18%;
+    --sidebar-accent-foreground: 35 30% 95%;
+    --sidebar-border: 145 15% 20%;
+    --sidebar-ring: 145 35% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  .font-hindi {
+    font-family: 'Noto Sans Devanagari', sans-serif;
+  }
+
+  .text-gradient-bargad {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-bargad);
+  }
+
+  .text-gradient-saffron {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-saffron);
+  }
+
+  .bg-gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .bg-gradient-bargad {
+    background: var(--gradient-bargad);
+  }
+
+  .bg-gradient-saffron {
+    background: var(--gradient-saffron);
+  }
+
+  .bg-gradient-card {
+    background: var(--gradient-card);
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  /* Bargad tree animation */
+  .bargad-grow {
+    animation: bargadGrow 0.8s ease-out forwards;
+  }
+
+  /* Floating animation for decorative elements */
+  .float-gentle {
+    animation: floatGentle 6s ease-in-out infinite;
+  }
+
+  /* Confetti celebration */
+  .celebrate {
+    animation: celebrate 0.6s ease-out forwards;
+  }
+
+  /* Progress pulse */
+  .pulse-success {
+    animation: pulseSuccess 2s ease-in-out infinite;
+  }
+
+  /* Card hover effect */
+  .card-hover {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  .card-hover:hover {
+    @apply -translate-y-1;
+    box-shadow: var(--shadow-elevated);
+  }
+
+  /* Module card styling */
+  .module-card {
+    @apply relative overflow-hidden rounded-2xl p-6 transition-all duration-300;
+    background: var(--gradient-card);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .module-card::before {
+    content: '';
+    @apply absolute inset-0 opacity-0 transition-opacity duration-300;
+    background: linear-gradient(135deg, hsl(30 95% 50% / 0.05), transparent);
+  }
+
+  .module-card:hover::before {
+    @apply opacity-100;
+  }
+}
+
+@layer utilities {
+  /* Custom scrollbar */
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Glass effect */
+  .glass {
+    @apply bg-card/80 backdrop-blur-md;
+  }
+
+  /* Text balance */
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@keyframes bargadGrow {
+  0% {
+    transform: scale(0.8) translateY(20px);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.02) translateY(-5px);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+}
+
+@keyframes celebrate {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes pulseSuccess {
+  0%, 100% {
+    box-shadow: 0 0 0 0 hsl(150 35% 25% / 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 10px hsl(150 35% 25% / 0);
+  }
+}
+
+/* Responsive typography */
+@media (max-width: 640px) {
+  html {
+    font-size: 15px;
+  }
+}
