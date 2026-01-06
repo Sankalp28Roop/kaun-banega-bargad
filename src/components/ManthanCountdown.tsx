@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -13,7 +13,7 @@ interface ManthanCountdownProps {
 }
 
 const ManthanCountdown: React.FC<ManthanCountdownProps> = ({
-  targetDate = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000), // Default to 7 days from now
+  targetDate = new Date('2026-01-24T23:59:59'), // Default to January 24, 2026
   onCountdownComplete,
   showDetails = true,
 }) => {
@@ -25,6 +25,8 @@ const ManthanCountdown: React.FC<ManthanCountdownProps> = ({
     seconds: 0,
   });
   const [isExpired, setIsExpired] = useState(false);
+  
+  const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
   // Calculate time left using useCallback to avoid dependency issues
   const calculateTimeLeft = useCallback(() => {
@@ -47,16 +49,27 @@ const ManthanCountdown: React.FC<ManthanCountdownProps> = ({
   }, [targetDate, onCountdownComplete]);
 
   useEffect(() => {
+    // Clear any existing interval
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current);
+    }
+    
     // Calculate immediately
     setTimeLeft(calculateTimeLeft());
-
-    // Update every second
-    const timer = setInterval(() => {
+    
+    // Set up the interval
+    intervalRef.current = setInterval(() => {
       setTimeLeft(calculateTimeLeft());
     }, 1000);
 
-    return () => clearInterval(timer);
-  }, [calculateTimeLeft]);
+    // Clean up interval on unmount
+    return () => {
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+        intervalRef.current = null;
+      }
+    };
+  }, [targetDate, onCountdownComplete, calculateTimeLeft]);
 
   const formatNumber = (num: number): string => {
     return num.toString().padStart(2, '0');

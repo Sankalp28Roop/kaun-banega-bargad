@@ -40,8 +40,8 @@ interface PracticeSession {
   module_type: string;
   module_id: string;
   module_name: string;
-  score: number | null;
-  attempt_number: number | null;
+  score: number;
+  attempt_number: number;
   video_url: string | null;
   completed_at: string;
 }
@@ -322,9 +322,6 @@ const AdminDashboard: React.FC = () => {
       } else if (videoPath.includes('/storage/v1/object/sign/')) {
         // Already a signed URL, extract path
         path = videoPath.split('/storage/v1/object/sign/practice-videos/')[1]?.split('?')[0];
-      } else if (videoPath.includes('/practice-videos/')) {
-        // Full URL, extract path
-        path = videoPath.split('/practice-videos/')[1];
       }
 
       if (!path) {
@@ -332,23 +329,12 @@ const AdminDashboard: React.FC = () => {
         return;
       }
 
-      // Create a signed URL for the video
       const { data, error } = await supabase.storage
         .from('practice-videos')
         .createSignedUrl(path, 3600); // 1 hour expiry
 
       if (error) {
         console.error('Error creating signed URL:', error);
-        // Try to get public URL as fallback for older videos
-        const publicUrl = supabase.storage
-          .from('practice-videos')
-          .getPublicUrl(path);
-        
-        if (publicUrl.data?.publicUrl) {
-          setSelectedVideo(publicUrl.data.publicUrl);
-        } else {
-          toast.error(isHindi ? 'वीडियो लोड नहीं हो सका' : 'Could not load video');
-        }
         return;
       }
 

@@ -1,17 +1,6 @@
-// Type declarations for Deno globals
-interface Deno {
-  env: {
-    get(key: string): string | undefined;
-  };
-}
-declare var Deno: Deno;
-
-// @ts-ignore - Supabase Edge Functions use Deno runtime
 import "https://deno.land/x/xhr@0.1.0/mod.ts";
-// @ts-ignore - Supabase Edge Functions use Deno runtime
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-// @ts-ignore - Supabase Edge Functions use Deno runtime
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.46.1";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
